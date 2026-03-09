@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eazy Mail — Disparo individual automatizado via Gmail</title>
+  <meta name="description" content="Extensão Chrome para enviar emails personalizados individualmente pelo Gmail com CSV, variáveis dinâmicas e delay inteligente anti-spam." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav-wrap">
+      <a class="brand" href="#inicio">Eazy Mail</a>
+      <div class="nav-actions">
+        <nav class="nav" aria-label="Navegação principal">
+          <a href="#inicio">Início</a>
+          <a href="#problema">Problema</a>
+          <a href="#como-funciona">Como funciona</a>
+          <a href="#demonstracao">Demonstração</a>
+          <a href="#diferenciais">Diferenciais</a>
+          <a href="#comparativo">Comparativo</a>
+          <a href="#casos-uso">Casos de uso</a>
+          <a href="#faq">FAQ</a>
+          <a href="#cta-final">Começar</a>
+        </nav>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Alternar tema">🌙 Escuro</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="inicio">
+    <div class="container hero-wrap">
+      <div>
+        <span class="tag">Extensão Chrome · Gmail</span>
+        <h1>Envie 100 emails personalizados no tempo que você levaria para enviar 5.</h1>
+        <p class="sub">Automatize candidaturas e prospecção sem parecer spam.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/YanzinhoCaue/Eazy_mail/archive/refs/heads/main.zip" target="_blank" rel="noopener noreferrer">Instalar extensão</a>
+          <a class="btn btn-secondary" href="https://github.com/YanzinhoCaue/Eazy_mail/archive/refs/heads/main.zip" target="_blank" rel="noopener noreferrer">Ver como funciona</a>
+        </div>
+      </div>
+
+      <aside class="panel">
+        <p class="flow-title">Fluxo operacional</p>
+        <ul class="list">
+          <li>Importa CSV de Google Sheets ou Excel</li>
+          <li>Mapeia colunas automaticamente</li>
+          <li>Aplica variáveis <span class="mono">{{nome}}, {{empresa}}, {{vaga}}</span></li>
+          <li>Envia 1 email por vez dentro do Gmail</li>
+          <li>Pode enviar quantos emails quiser, com recomendação de até 400 por dia</li>
+          <li>Delay aleatório de 25 a 45 segundos</li>
+          <li>Permite pausar, continuar e monitorar status em tempo real</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <main>
+    <section class="section" id="problema">
+      <div class="container">
+        <span class="tag">O Problema</span>
+        <h2>Enviar manualmente não escala quando a lista cresce.</h2>
+        <p class="sub">No processo manual, você perde tempo operacional e aumenta chance de erro em campos críticos. Personalizar mensagem por contato vira gargalo.</p>
+        <div class="grid grid-3 mt-24">
+          <article class="card">
+            <h3 class="mb-8">Lentidão operacional</h3>
+            <p class="sub">Abrir contato por contato, ajustar assunto e revisar corpo toma horas para poucas dezenas de envios.</p>
+          </article>
+          <article class="card">
+            <h3 class="mb-8">Erro de copiar e colar</h3>
+            <p class="sub">Troca de nome, empresa ou vaga reduz credibilidade e compromete resposta.</p>
+          </article>
+          <article class="card">
+            <h3 class="mb-8">Personalização limitada</h3>
+            <p class="sub">Sem automação inteligente, a personalização deixa de ser viável em volume.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="como-funciona">
+      <div class="container">
+        <span class="tag">Como Funciona</span>
+        <h2>Automação com controle humano em cada etapa.</h2>
+        <div class="grid grid-2 mt-20">
+          <article class="card">
+            <span class="number-step">1</span>
+            <h3 class="mb-8">Importa CSV</h3>
+            <p class="sub">Carregue arquivos exportados de planilhas do Google Sheets ou Excel.</p>
+          </article>
+          <article class="card">
+            <span class="number-step">2</span>
+            <h3 class="mb-8">Detecta colunas</h3>
+            <p class="sub">A extensão identifica cabeçalhos e simplifica o mapeamento de dados.</p>
+          </article>
+          <article class="card">
+            <span class="number-step">3</span>
+            <h3 class="mb-8">Aplica variáveis {{coluna}}</h3>
+            <p class="sub">Monte templates dinâmicos para personalizar cada email automaticamente.</p>
+          </article>
+          <article class="card">
+            <span class="number-step">4</span>
+            <h3 class="mb-8">Envia individualmente</h3>
+            <p class="sub">Cada mensagem é enviada pelo Gmail com delay aleatório entre 25 e 45 segundos.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="demonstracao">
+      <div class="container">
+        <span class="tag">Demonstração Visual</span>
+        <h2>Do CSV ao email final em fluxo único.</h2>
+        <div class="demo mt-20">
+          <div class="card">
+            <h3 class="mb-8">1) Exemplo de CSV</h3>
+            <pre class="mono">nome,email,empresa,vaga
+Ana Souza,ana@email.com,Loja Sol,Atendente Sazonal
+Bruno Lima,bruno@email.com,TechVarejo SDR,SDR Júnior</pre>
+          </div>
+          <div class="card">
+            <h3 class="mb-8">2) Template com variáveis</h3>
+            <pre class="mono">Assunto: Interesse na vaga de {{vaga}} — {{nome}}
+
+Olá {{empresa}},
+meu nome é {{nome}} e estou entrando em contato sobre a vaga de {{vaga}}.
+Posso enviar meu currículo e portfólio para avaliação.</pre>
+          </div>
+          <div class="card">
+            <h3 class="mb-8">3) Resultado final personalizado</h3>
+            <pre class="mono">Assunto: Interesse na vaga de Atendente Sazonal — Ana Souza
+
+Olá Loja Sol,
+meu nome é Ana Souza e estou entrando em contato sobre a vaga de Atendente Sazonal.
+Posso enviar meu currículo e portfólio para avaliação.</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="diferenciais">
+      <div class="container">
+        <span class="tag">Diferenciais Técnicos</span>
+        <h2>Projetado para envio individual real via Gmail.</h2>
+        <div class="grid grid-2 mt-20">
+          <article class="card">
+            <ul class="list">
+              <li>Não é plataforma de email marketing.</li>
+              <li>Não dispara lotes simultâneos em massa.</li>
+              <li>Executa dentro da sua conta Gmail, no navegador.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <ul class="list">
+              <li>Delay inteligente (25–45s) para reduzir padrão robótico.</li>
+              <li>Fila com pausa e retomada quando você quiser.</li>
+              <li>Status em tempo real de cada envio.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="comparativo">
+      <div class="container">
+        <span class="tag">Comparativo</span>
+        <h2>Manual vs Automático, Marketing em Massa vs Envio Individual.</h2>
+        <div class="card table-card-primary">
+          <table class="comparison">
+            <thead>
+              <tr>
+                <th>Critério</th>
+                <th>Manual</th>
+                <th>Com a Extensão</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Velocidade</td>
+                <td class="no">Baixa, repetitiva</td>
+                <td class="ok">Alta, com fila automática</td>
+              </tr>
+              <tr>
+                <td>Personalização</td>
+                <td class="no">Limitada por tempo</td>
+                <td class="ok">Escalável com {{variáveis}}</td>
+              </tr>
+              <tr>
+                <td>Risco de erro</td>
+                <td class="no">Alto em copiar/colar</td>
+                <td class="ok">Baixo com dados mapeados</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card table-card-secondary">
+          <table class="comparison">
+            <thead>
+              <tr>
+                <th>Critério</th>
+                <th>Ferramentas de Email Marketing</th>
+                <th>Envio Individual Real (Esta solução)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Modelo de envio</td>
+                <td class="no">Campanhas em massa</td>
+                <td class="ok">1 por 1 pelo Gmail</td>
+              </tr>
+              <tr>
+                <td>Uso típico</td>
+                <td class="no">Newsletter, funil amplo</td>
+                <td class="ok">Outreach e candidatura personalizada</td>
+              </tr>
+              <tr>
+                <td>Controle da execução</td>
+                <td class="no">Menos granular</td>
+                <td class="ok">Pausa, retomada e status por contato</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="casos-uso">
+      <div class="container">
+        <span class="tag">Casos de Uso</span>
+        <h2>Aplicável em rotinas reais de contato direto.</h2>
+        <div class="grid grid-3 mt-20">
+          <article class="card">
+            <h3 class="mb-8">Candidaturas</h3>
+            <p class="sub">Envio personalizado para múltiplas vagas, incluindo contextos sazonais e alto volume de recrutamento.</p>
+          </article>
+          <article class="card">
+            <h3 class="mb-8">Prospecção B2B</h3>
+            <p class="sub">Freelancers e pequenos negócios enviando abordagem individual com contexto por empresa.</p>
+          </article>
+          <article class="card">
+            <h3 class="mb-8">Networking</h3>
+            <p class="sub">Contato organizado com leads, parceiros e recrutadores mantendo personalização real.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <span class="tag">FAQ</span>
+        <h2>Dúvidas frequentes</h2>
+        <div class="faq-wrap">
+          <details>
+            <summary>Isso é spam?</summary>
+            <p>Não. A ferramenta foi desenhada para envio individual personalizado. O conteúdo e a relevância da mensagem continuam sob responsabilidade do usuário.</p>
+          </details>
+          <details>
+            <summary>Pode bloquear meu Gmail?</summary>
+            <p>Existe risco quando qualquer automação é usada sem critério. Por isso, a extensão opera com delay aleatório, envio unitário e controle manual de fila para reduzir comportamento anômalo.</p>
+          </details>
+          <details>
+            <summary>Funciona com Google Sheets?</summary>
+            <p>Sim. Basta exportar sua planilha para CSV e importar na extensão. Também funciona com arquivos CSV do Excel.</p>
+          </details>
+          <details>
+            <summary>Precisa de servidor?</summary>
+            <p>Não. A execução acontece no navegador, dentro do Gmail, sem necessidade de infraestrutura dedicada.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta" id="cta-final">
+      <div class="container">
+        <div class="panel">
+          <h2 class="final-title">Envie 100 emails personalizados no tempo que você levaria para enviar 5.</h2>
+          <p class="sub final-sub">Automatize candidaturas e prospecção sem parecer spam.</p>
+          <a class="btn btn-primary" href="https://github.com/YanzinhoCaue/Eazy_mail/archive/refs/heads/main.zip" target="_blank" rel="noopener noreferrer">Começar agora no Chrome</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">Envio automatizado individual via Gmail · Controle total da sua fila · Sem disparo em massa</div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
